@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* Registered colour tokens so theme switches cross-fade smoothly */
+@property --sky { syntax: "<color>"; inherits: true; initial-value: #6ba3de; }
+@property --sky2 { syntax: "<color>"; inherits: true; initial-value: #9cc2ec; }
+@property --cloud { syntax: "<color>"; inherits: true; initial-value: #fdf0e2; }
+@property --cloud2 { syntax: "<color>"; inherits: true; initial-value: #f1dfca; }
+@property --tree { syntax: "<color>"; inherits: true; initial-value: #5b97d9; }
+@property --bush { syntax: "<color>"; inherits: true; initial-value: #f77b4d; }
+@property --field { syntax: "<color>"; inherits: true; initial-value: #a3b36d; }
+@property --field2 { syntax: "<color>"; inherits: true; initial-value: #fdf0e2; }
+@property --orb { syntax: "<color>"; inherits: true; initial-value: #fff3c4; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #1f2a3a; }
+@property --panel { syntax: "<color>"; inherits: true; initial-value: rgba(255, 250, 242, 0.72); }
+@property --line { syntax: "<color>"; inherits: true; initial-value: rgba(255, 255, 255, 0.6); }
+@property --stars { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+:root {
+  --sky: #6ba3de;
+  --sky2: #a4c6ee;
+  --cloud: #fdf0e2;
+  --cloud2: #f1dfca;
+  --tree: #5b97d9;
+  --bush: #f77b4d;
+  --field: #a3b36d;
+  --field2: #fdf0e2;
+  --orb: #fff3c4;
+  --ink: #1f2a3a;
+  --panel: rgba(255, 250, 242, 0.72);
+  --line: rgba(255, 255, 255, 0.6);
+  --stars: 0;
+  color-scheme: light;
+  transition:
+    --sky 0.9s ease, --sky2 0.9s ease, --cloud 0.9s ease, --cloud2 0.9s ease,
+    --tree 0.9s ease, --bush 0.9s ease, --field 0.9s ease, --field2 0.9s ease,
+    --orb 0.9s ease, --ink 0.9s ease, --panel 0.9s ease, --line 0.9s ease,
+    --stars 0.9s ease;
+}
+
+:root[data-theme="dark"] {
+  --sky: #0e1838;
+  --sky2: #26356f;
+  --cloud: #3b4772;
+  --cloud2: #2b3560;
+  --tree: #23376b;
+  --bush: #c4583b;
+  --field: #2b3d3b;
+  --field2: #3c4b5a;
+  --orb: #f3eed6;
+  --ink: #eef1ff;
+  --panel: rgba(16, 22, 50, 0.6);
+  --line: rgba(255, 255, 255, 0.12);
+  --stars: 1;
+  color-scheme: dark;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--sky);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ink { color: var(--ink); }
+.muted { color: color-mix(in srgb, var(--ink) 62%, transparent); }
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 14px 36px -16px rgba(10, 20, 50, 0.35);
+  border-radius: 1.25rem;
+}
+.hover-tint { transition: background-color 0.2s ease, transform 0.2s ease; }
+.hover-tint:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.tint { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.hairline { border-color: color-mix(in srgb, var(--ink) 12%, transparent); }
+
+/* paper grain */
+.grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  opacity: 0.22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.3  0 0 0 0 0.35  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+:root[data-theme="dark"] .grain { mix-blend-mode: screen; opacity: 0.08; }
+
+/* animation */
+@keyframes drift { from { transform: translateX(-420px); } to { transform: translateX(1900px); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes sway { 0%, 100% { transform: skewX(-1.6deg); } 50% { transform: skewX(1.6deg); } }
+@keyframes treesway { 0%, 100% { transform: rotate(-0.8deg); } 50% { transform: rotate(0.8deg); } }
+@keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes glow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+.drift { animation: drift linear infinite; will-change: transform; }
+.bob { animation: bob 14s ease-in-out infinite; }
+.sway { animation: sway ease-in-out infinite; }
+.treesway { animation: treesway 7s ease-in-out infinite; transform-origin: 262px 566px; }
+.twinkle { animation: twinkle ease-in-out infinite; }
+.glow { animation: glow 9s ease-in-out infinite; }
+.fade-up { animation: fadeUp 0.7s ease both; }
+.pop { animation: pop 0.18s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drift, .bob, .sway, .treesway, .twinkle, .glow, .fade-up { animation: none !important; }
+}
+
+input[type="range"].hue {
+  -webkit-appearance: none; appearance: none; height: 10px; border-radius: 999px; outline: none;
+  background: linear-gradient(90deg, hsl(0 70% 60%), hsl(60 70% 60%), hsl(120 70% 55%), hsl(180 70% 55%), hsl(240 70% 62%), hsl(300 70% 60%), hsl(360 70% 60%));
+}
+input[type="range"].hue::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--ink); cursor: pointer;
+}
+input[type="range"].hue::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); cursor: pointer;
+}
+
+.scroll-thin::-webkit-scrollbar { width: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink) 25%, transparent); border-radius: 99px; }
